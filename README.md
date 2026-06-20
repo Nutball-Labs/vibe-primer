@@ -13,6 +13,8 @@ Built from real-world patterns developed over several months of daily AI-assiste
 |---|---|
 | **Skills** (`commands/`) | `/todo`, `/bullets`, `/triage`, `/postit`, `/session` |
 | **Project template** (`project-template/`) | Generic `CLAUDE.md` + `.claude/settings.json` |
+| **Scripts** (`scripts/`) | Cross-platform build, package, and release templates |
+| **Status line** (`statusline-command.sh`) | Live usage, context, and cost metrics in your prompt |
 
 ### Skills
 
@@ -75,6 +77,37 @@ unless you pass `--force`.
 /session end                            → wrap up, write Next-Session.md
 /session pause                          → mid-session handoff
 ```
+
+---
+
+## Status line
+
+`statusline-command.sh` is a custom status line script for Claude Code that shows live usage
+and context metrics in your terminal prompt. It displays:
+
+- **5-hour usage %** — rolling utilization against the 5-hour rate limit window
+- **7-day usage %** — rolling utilization against the 7-day rate limit window
+- **Context window %** — how full the current conversation context is
+- **Session cost** — cumulative USD cost for the current session
+
+Each metric is color-coded: green (<50%), yellow (50–79%), red (80%+).
+
+### Setup
+
+1. Copy the script to `~/.claude/`:
+   ```bash
+   cp statusline-command.sh ~/.claude/
+   chmod +x ~/.claude/statusline-command.sh
+   ```
+2. Add to your Claude Code settings (`~/.claude/settings.json`):
+   ```json
+   {
+     "statusline_command": "~/.claude/statusline-command.sh"
+   }
+   ```
+
+The script caches API responses for 60 seconds to avoid excessive calls. Requires `jq`, `curl`,
+and `bc` (standard on most Linux systems).
 
 ---
 
