@@ -4,6 +4,12 @@ Build, package, and release scripts generated through AI-assisted development. T
 were created iteratively with Claude Code over several months of real project work —
 each one solves a specific pain point that came up during vibe coding sessions.
 
+I noticed early on that I was having Claude Code run compiles and monitoring the output
+which most of the time was just typical output for a successful build. That used tokens
+with no value added to the workflow. So I told him/her/it (?) to generate build scripts 
+for all three OSes so I could run the compiles outside of claude to cut the token usage.
+Same set of circumstances for creating the packages to distribute a new release.
+
 They're included in vibe-primer as reference implementations. A new vibe coder can
 drop these into a project and have a working build-to-release pipeline without burning
 tokens asking Claude to figure out cross-platform builds, packaging, or GitHub releases
