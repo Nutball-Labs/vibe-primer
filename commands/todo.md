@@ -31,6 +31,12 @@ Ask these in one message:
 4. **Constraints:** Known blockers, dependencies, or things to avoid?
 5. **Open questions:** What needs to be figured out before implementation?
 
+If the seed or conversation already answers some of these, fill them in as proposed answers.
+
+End the message with the prompt as its own last line, after the list, never above it:
+
+> Answer "ok" to save it as is, or correct any of the numbers above. Nothing is saved until you answer.
+
 Wait for answers.
 
 ## Step 3 — Write the todo file
